@@ -1,0 +1,26 @@
+.weather-card {
+  position: relative;
+  height: 80px;
+  margin: 0 40px;
+  border-radius: 12px;
+  background: #00a3ff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.weather-card__art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.weather-card__temp {
+  position: relative;
+  margin: 0 0 0 16px;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+}

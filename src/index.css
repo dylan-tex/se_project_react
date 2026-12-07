@@ -1,0 +1,22 @@
+:root {
+  font-family: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  color: #000;
+  background-color: #f3f3f3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font-family: inherit;
+}
