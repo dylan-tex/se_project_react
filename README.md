@@ -13,6 +13,16 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 - Add a new garment through a form
 - Responsive layout for desktop, tablet, and phone, with a menu on smaller screens
 
+## Screenshots
+
+### Desktop
+
+![Desktop view of WTWR](screenshots/desktop.png)
+
+### Phone
+
+![Phone view of WTWR](screenshots/phone.jpg)
+
 ## Technologies and techniques
 
 - React (functional components and hooks: `useState`, `useEffect`, `useCallback`)
