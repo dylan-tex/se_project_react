@@ -1,5 +1,5 @@
-import WeatherCard from './WeatherCard.jsx';
-import ItemCard from './ItemCard.jsx';
+import WeatherCard from '../WeatherCard/WeatherCard.jsx';
+import ItemCard from '../ItemCard/ItemCard.jsx';
 import './Main.css';
 
 export default function Main({ weatherData, clothingItems, onCardClick }) {
@@ -19,7 +19,8 @@ export default function Main({ weatherData, clothingItems, onCardClick }) {
         isDay={weatherData.isDay}
       />
       <p className="main__title">
-        Today is {temperatureF === null ? '--' : temperatureF}° F / You may want to wear:
+        Today is {temperatureF === null ? '--' : temperatureF}° F / You may want
+        to wear:
       </p>
       <ul className="main__cards">
         {visibleItems.map((card) => (

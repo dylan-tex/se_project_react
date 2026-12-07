@@ -1,4 +1,4 @@
-import weatherBar from '../assets/images/weather-bar.svg';
+import weatherBar from '../../assets/images/weather-bar.svg';
 import './WeatherCard.css';
 
 export default function WeatherCard({ temperatureF, condition, isDay }) {

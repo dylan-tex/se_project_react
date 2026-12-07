@@ -1,37 +1,5 @@
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('./assets/fonts/CabinetGrotesk-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('./assets/fonts/CabinetGrotesk-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('./assets/fonts/CabinetGrotesk-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('./assets/fonts/CabinetGrotesk-Extrabold.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('./assets/fonts/CabinetGrotesk-Black.woff2') format('woff2');
-  font-weight: 900;
-  font-display: swap;
-}
+@import './vendor/normalize.css';
+@import './vendor/fonts.css';
 
 :root {
   font-family: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;

@@ -50,11 +50,11 @@ export function filterWeatherData(data) {
 export function getWeather() {
   const url = `${WEATHER_URL}?lat=${COORDINATES.latitude}&lon=${COORDINATES.longitude}&units=imperial&appid=${API_KEY}`;
   return fetch(url)
-    .then((res) => {
-      if (!res.ok) {
-        return Promise.reject(`Weather request failed: ${res.status}`);
+    .then((response) => {
+      if (!response.ok) {
+        return Promise.reject(`Weather request failed: ${response.status}`);
       }
-      return res.json();
+      return response.json();
     })
     .then(filterWeatherData);
 }

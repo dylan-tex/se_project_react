@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import avatar from '../assets/images/avatar.png';
+import avatar from '../../assets/images/avatar.png';
 import './Header.css';
 
 export default function Header({ city, onAddClick }) {
@@ -27,7 +27,11 @@ export default function Header({ city, onAddClick }) {
 
       {/* Desktop: all controls visible in a row */}
       <div className="header__right">
-        <button className="header__add-button" type="button" onClick={handleAddClick}>
+        <button
+          className="header__add-button"
+          type="button"
+          onClick={handleAddClick}
+        >
           + Add clothes
         </button>
         <p className="header__name">Terrence Tegegne</p>
@@ -46,7 +50,11 @@ export default function Header({ city, onAddClick }) {
       </button>
       {isMenuOpen && (
         <div className="header__menu">
-          <button className="header__add-button" type="button" onClick={handleAddClick}>
+          <button
+            className="header__add-button"
+            type="button"
+            onClick={handleAddClick}
+          >
             + Add clothes
           </button>
           <div className="header__user">

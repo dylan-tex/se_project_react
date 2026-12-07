@@ -13,6 +13,16 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 - Add a new garment through a form
 - Responsive layout for desktop, tablet, and phone, with a menu on smaller screens
 
+## Technologies and techniques
+
+- React (functional components and hooks: `useState`, `useEffect`, `useCallback`)
+- Vite for development and builds
+- OpenWeather API for current weather, with fetch and filter helpers in `src/utils`
+- Plain CSS with BEM-style class names, one stylesheet per component
+- Self-hosted Cabinet Grotesk font and `normalize.css` in `src/vendor`
+- Prettier and ESLint for code style
+- GitHub Pages deployment with `gh-pages`
+
 ## Running locally
 
 1. Clone the repo and install dependencies:

@@ -13,8 +13,8 @@ export default function ModalWithForm({
   // Close on Escape while the modal is open.
   useEffect(() => {
     if (!isOpen) return undefined;
-    function handleEscape(evt) {
-      if (evt.key === 'Escape') onClose();
+    function handleEscape(event) {
+      if (event.key === 'Escape') onClose();
     }
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
@@ -23,9 +23,9 @@ export default function ModalWithForm({
   return (
     <div
       className={`modal modal_type_${name} ${isOpen ? 'modal_is-opened' : ''}`}
-      onMouseDown={(evt) => {
+      onMouseDown={(event) => {
         // Close when the dark overlay itself is clicked, not the form.
-        if (evt.target === evt.currentTarget) onClose();
+        if (event.target === event.currentTarget) onClose();
       }}
     >
       <div className="modal__container">

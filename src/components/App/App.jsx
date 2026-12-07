@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import Header from './components/Header.jsx';
-import Main from './components/Main.jsx';
-import Footer from './components/Footer.jsx';
-import ModalWithForm from './components/ModalWithForm.jsx';
-import ItemModal from './components/ItemModal.jsx';
-import { getWeather } from './utils/weatherApi.js';
-import defaultClothingItems from './utils/clothingItems.js';
+import Header from '../Header/Header.jsx';
+import Main from '../Main/Main.jsx';
+import Footer from '../Footer/Footer.jsx';
+import ModalWithForm from '../ModalWithForm/ModalWithForm.jsx';
+import ItemModal from '../ItemModal/ItemModal.jsx';
+import { getWeather } from '../../utils/weatherApi.js';
+import defaultClothingItems from '../../utils/clothingItems.js';
 import './App.css';
 
 function App() {
@@ -28,7 +28,7 @@ function App() {
   useEffect(() => {
     getWeather()
       .then(setWeatherData)
-      .catch((err) => console.error(err));
+      .catch((error) => console.error(error));
   }, []);
 
   const handleCloseModal = useCallback(() => setActiveModal(''), []);
@@ -42,8 +42,8 @@ function App() {
     setActiveModal('preview');
   }
 
-  function handleAddItemSubmit(evt) {
-    evt.preventDefault();
+  function handleAddItemSubmit(event) {
+    event.preventDefault();
     const newItem = {
       _id: Date.now(),
       name: newName,
@@ -82,7 +82,7 @@ function App() {
             type="text"
             placeholder="Name"
             value={newName}
-            onChange={(e) => setNewName(e.target.value)}
+            onChange={(event) => setNewName(event.target.value)}
             required
           />
         </label>
@@ -93,7 +93,7 @@ function App() {
             type="url"
             placeholder="Paste a link to the picture"
             value={newLink}
-            onChange={(e) => setNewLink(e.target.value)}
+            onChange={(event) => setNewLink(event.target.value)}
             required
           />
         </label>

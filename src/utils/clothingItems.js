@@ -3,7 +3,8 @@ import shorts from '../assets/images/shorts.png';
 import cap from '../assets/images/cap.png';
 import sneakers from '../assets/images/sneakers.png';
 
-const S3 = 'https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project';
+const S3 =
+  'https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project';
 
 // Items from the lesson's default content. Four use the artwork exported from Figma.
 const defaultClothingItems = [
@@ -21,7 +22,12 @@ const defaultClothingItems = [
   { _id: 12, name: 'Skirt', weather: 'hot', link: `${S3}/Skirt.png` },
   { _id: 13, name: 'Sneakers', weather: 'warm', link: sneakers },
   { _id: 14, name: 'Sunglasses', weather: 'hot', link: `${S3}/Sunglasses.png` },
-  { _id: 15, name: 'Sweatshirt', weather: 'warm', link: `${S3}/Sweatshirt.png` },
+  {
+    _id: 15,
+    name: 'Sweatshirt',
+    weather: 'warm',
+    link: `${S3}/Sweatshirt.png`,
+  },
   { _id: 16, name: 'T-Shirt', weather: 'hot', link: tshirt },
 ];
 
