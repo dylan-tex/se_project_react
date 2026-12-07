@@ -17,3 +17,25 @@
   padding: 0;
   list-style: none;
 }
+
+/* Tablet: three cards per row. */
+@media (max-width: 1023px) {
+  .main__title {
+    margin: 24px 16px;
+    font-size: 18px;
+  }
+
+  .main__cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 0 16px;
+  }
+}
+
+/* Phone: two square cards per row, matching the 375px design. */
+@media (max-width: 767px) {
+  .main__cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}

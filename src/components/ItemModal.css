@@ -32,3 +32,19 @@
 .item-modal__name {
   font-weight: 700;
 }
+
+@media (max-width: 767px) {
+  .item-modal__container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px;
+    border-radius: 16px 16px 0 0;
+    position: absolute;
+    bottom: 0;
+  }
+
+  .item-modal__image {
+    height: 240px;
+  }
+}

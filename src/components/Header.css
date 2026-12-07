@@ -1,4 +1,5 @@
 .header {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -39,4 +40,82 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
+}
+
+.header__menu-button,
+.header__menu {
+  display: none;
+}
+
+/* Tablet and phone: stack the logo and date, and move the controls into a menu. */
+@media (max-width: 1023px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 24px 16px 16px;
+  }
+
+  .header__left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .header__logo {
+    font-size: 28px;
+  }
+
+  .header__date {
+    font-size: 16px;
+  }
+
+  .header__right {
+    display: none;
+  }
+
+  .header__menu-button {
+    display: block;
+    position: absolute;
+    top: 24px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .header__menu {
+    position: absolute;
+    top: 80px;
+    right: 16px;
+    left: 16px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .header__menu .header__add-button {
+    text-align: left;
+  }
+
+  .header__user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__name {
+    font-size: 16px;
+  }
+
+  .header__avatar {
+    width: 40px;
+    height: 40px;
+  }
 }

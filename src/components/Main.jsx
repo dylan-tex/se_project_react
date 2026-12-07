@@ -13,7 +13,11 @@ export default function Main({ weatherData, clothingItems, onCardClick }) {
 
   return (
     <main className="main">
-      <WeatherCard temperatureF={temperatureF} />
+      <WeatherCard
+        temperatureF={temperatureF}
+        condition={weatherData.condition}
+        isDay={weatherData.isDay}
+      />
       <p className="main__title">
         Today is {temperatureF === null ? '--' : temperatureF}° F / You may want to wear:
       </p>

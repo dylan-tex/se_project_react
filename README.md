@@ -2,8 +2,38 @@
 
 ## About the project
 
-The idea of the application is pretty simple - we make a call to an API, which then responds with the daily weather forecast. We collect the weather data, process it, and then based on the forecast, we recommend suitable clothing to the user.
+WTWR is a small weather-based clothing picker. It asks a weather API for the current conditions, then recommends clothing from a list based on the temperature.
+
+## Features
+
+- Current temperature and location from the OpenWeather API
+- Clothing cards filtered by weather (hot, warm, or cold)
+- Weather bar backgrounds that change with the sky condition and time of day
+- Preview modal for each clothing item
+- Add a new garment through a form
+- Responsive layout for desktop, tablet, and phone, with a menu on smaller screens
+
+## Running locally
+
+1. Clone the repo and install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file in the project root with your OpenWeather API key:
+
+   ```
+   VITE_OPENWEATHER_API_KEY=your_key_here
+   ```
+
+3. Start the dev server, which opens at http://localhost:3000:
+
+   ```bash
+   npm run dev
+   ```
 
 ## Links
 
-- [Figma Design](https://www.figma.com/file/DTojSwldenF9UPKQZd6RRb/Sprint-10%3A-WTWR)
+- [Live site](https://dylan-tex.github.io/se_project_react/)
+- [Figma design](https://www.figma.com/file/F03bTb81Pw8IDPj5Y9rc5i/Sprint-10-%7C-WTWR)

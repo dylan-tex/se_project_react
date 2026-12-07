@@ -13,6 +13,8 @@ function App() {
     temperature: { F: null },
     city: '',
     type: 'warm',
+    condition: 'sunny',
+    isDay: true,
   });
   const [clothingItems, setClothingItems] = useState(defaultClothingItems);
   const [activeModal, setActiveModal] = useState('');
