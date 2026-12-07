@@ -19,10 +19,6 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 
 ![Desktop view of WTWR](screenshots/desktop.png)
 
-### Phone
-
-![Phone view of WTWR](screenshots/phone.jpg)
-
 ## Technologies and techniques
 
 - React (functional components and hooks: `useState`, `useEffect`, `useCallback`)
