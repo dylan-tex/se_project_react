@@ -13,19 +13,6 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 - Add a new garment through a form
 - Responsive layout for desktop, tablet, and phone, with a menu on smaller screens
 
-## Screenshots
-
-### Desktop
-
-![Desktop view of WTWR](screenshots/desktop.png)
-
-### Phone
-
-![Phone home view](screenshots/phone-home.png)
-![Phone menu open](screenshots/phone-menu.png)
-![Phone add garment form](screenshots/phone-add-garment.png)
-![Phone item preview](screenshots/phone-preview.png)
-
 ## Technologies and techniques
 
 - React (functional components and hooks: `useState`, `useEffect`, `useCallback`)
@@ -60,3 +47,29 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 
 - [Live site](https://dylan-tex.github.io/se_project_react/)
 - [Figma design](https://www.figma.com/file/F03bTb81Pw8IDPj5Y9rc5i/Sprint-10-%7C-WTWR)
+
+## Screenshots
+
+### Desktop
+
+![Desktop view of WTWR](screenshots/desktop.png)
+
+*Desktop view: four clothing cards per row, with the weather bar across the top.*
+
+### Phone
+
+![Phone home view](screenshots/phone-home.png)
+
+*Phone home view: the weather bar and clothing cards in two columns.*
+
+![Phone menu open](screenshots/phone-menu.png)
+
+*Phone menu open: the "+ Add clothes" option and the user profile.*
+
+![Phone add garment form](screenshots/phone-add-garment.png)
+
+*Phone add garment form: a bottom sheet with name, image link, and weather type fields.*
+
+![Phone item preview](screenshots/phone-preview.png)
+
+*Phone item preview: a clothing item opened in a bottom sheet with its weather type.*
