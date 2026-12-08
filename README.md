@@ -4,6 +4,12 @@
 
 WTWR is a small weather-based clothing picker. It asks a weather API for the current conditions, then recommends clothing from a list based on the temperature.
 
+![Phone home view](screenshots/phone-home.png)
+
+*Phone home view: the weather bar and clothing cards in two columns.*
+
+Additional screenshots are below.
+
 ## Features
 
 - Current temperature and location from the OpenWeather API
@@ -57,10 +63,6 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 *Desktop view: four clothing cards per row, with the weather bar across the top.*
 
 ### Phone
-
-![Phone home view](screenshots/phone-home.png)
-
-*Phone home view: the weather bar and clothing cards in two columns.*
 
 ![Phone menu open](screenshots/phone-menu.png)
 
