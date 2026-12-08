@@ -8,7 +8,7 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 
 *Phone home view: the weather bar and clothing cards in two columns.*
 
-Additional screenshots are below.
+[More screenshots are below](#screenshots).
 
 ## Features
 
