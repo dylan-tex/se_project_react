@@ -6,7 +6,7 @@ WTWR is a small weather-based clothing picker. It asks a weather API for the cur
 
 ![Phone home view](screenshots/phone-home.png)
 
-*Phone home view: the weather bar and clothing cards in two columns.*
+_Phone home view: the weather bar and clothing cards in two columns._
 
 More screenshots are [below](#screenshots).
 
@@ -60,18 +60,18 @@ More screenshots are [below](#screenshots).
 
 ![Desktop view of WTWR](screenshots/desktop.png)
 
-*Desktop view: four clothing cards per row, with the weather bar across the top.*
+_Desktop view: four clothing cards per row, with the weather bar across the top._
 
 ### Phone
 
 ![Phone menu open](screenshots/phone-menu.png)
 
-*Phone menu open: the "+ Add clothes" option and the user profile.*
+_Phone menu open: the "+ Add clothes" option and the user profile._
 
 ![Phone add garment form](screenshots/phone-add-garment.png)
 
-*Phone add garment form: a bottom sheet with name, image link, and weather type fields.*
+_Phone add garment form: a bottom sheet with name, image link, and weather type fields._
 
 ![Phone item preview](screenshots/phone-preview.png)
 
-*Phone item preview: a clothing item opened in a bottom sheet with its weather type.*
+_Phone item preview: a clothing item opened in a bottom sheet with its weather type._
