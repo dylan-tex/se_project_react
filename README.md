@@ -54,6 +54,10 @@ More screenshots are [below](#screenshots).
 - [Live site](https://dylan-tex.github.io/se_project_react/)
 - [Figma design](https://www.figma.com/file/F03bTb81Pw8IDPj5Y9rc5i/Sprint-10-%7C-WTWR)
 
+## Demo video
+
+[Watch the code walkthrough on YouTube](https://youtu.be/Kh5zjMYJSjo). It covers the Figma design, the component structure, the weather API and filtering, both modals, the responsive layout, and deployment.
+
 ## Screenshots
 
 ### Desktop
