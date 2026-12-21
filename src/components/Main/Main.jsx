@@ -1,26 +1,27 @@
+import { useContext } from 'react';
+import CurrentTemperatureUnitContext from '../../contexts/CurrentTemperatureUnitContext.js';
 import WeatherCard from '../WeatherCard/WeatherCard.jsx';
 import ItemCard from '../ItemCard/ItemCard.jsx';
 import './Main.css';
 
 export default function Main({ weatherData, clothingItems, onCardClick }) {
-  const temperatureF = weatherData.temperature.F;
+  const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
+  const temperature = weatherData.temperature[currentTemperatureUnit];
 
-  // Before the weather loads, show every item; afterward, only those for this weather.
+  // Weather filtering is independent of the selected display unit.
   const visibleItems =
-    temperatureF === null
+    weatherData.temperature.F === null
       ? clothingItems
-      : clothingItems.filter((item) => item.weather === weatherData.type);
+      : clothingItems.filter(
+          (item) => item.weather.toLowerCase() === weatherData.type,
+        );
 
   return (
     <main className="main">
-      <WeatherCard
-        temperatureF={temperatureF}
-        condition={weatherData.condition}
-        isDay={weatherData.isDay}
-      />
+      <WeatherCard weatherData={weatherData} />
       <p className="main__title">
-        Today is {temperatureF === null ? '--' : temperatureF}° F / You may want
-        to wear:
+        Today is {temperature === null ? '--' : temperature}°
+        {currentTemperatureUnit} / You may want to wear:
       </p>
       <ul className="main__cards">
         {visibleItems.map((card) => (

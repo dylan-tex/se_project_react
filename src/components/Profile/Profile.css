@@ -1,0 +1,15 @@
+.profile {
+  display: grid;
+  grid-template-columns: minmax(200px, 305px) minmax(0, 1fr);
+  gap: 40px;
+  padding: 16px 40px 80px;
+  flex: 1;
+}
+
+@media (max-width: 1023px) {
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px 16px 40px;
+  }
+}

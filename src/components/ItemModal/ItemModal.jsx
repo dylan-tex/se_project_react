@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import './ItemModal.css';
 
-export default function ItemModal({ isOpen, card, onClose }) {
+export default function ItemModal({ isOpen, card, onClose, onDelete }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     function handleEscape(event) {
@@ -19,19 +19,33 @@ export default function ItemModal({ isOpen, card, onClose }) {
       }}
     >
       <figure className="item-modal__container">
-        <button className="modal__close" type="button" onClick={onClose}>
+        <button
+          className="modal__close"
+          type="button"
+          onClick={onClose}
+          aria-label="Close garment preview"
+        >
           ×
         </button>
         {card && (
           <>
             <img
               className="item-modal__image"
-              src={card.link}
+              src={card.imageUrl}
               alt={card.name}
             />
             <figcaption className="item-modal__caption">
               <p className="item-modal__name">{card.name}</p>
-              <p className="item-modal__weather">Weather: {card.weather}</p>
+              <p className="item-modal__weather">
+                Weather: {card.weather.toLowerCase()}
+              </p>
+              <button
+                className="item-modal__delete"
+                type="button"
+                onClick={() => onDelete(card)}
+              >
+                Delete item
+              </button>
             </figcaption>
           </>
         )}

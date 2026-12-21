@@ -81,3 +81,48 @@
     border-radius: 16px 16px 0 0;
   }
 }
+
+.modal__submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.modal__error {
+  color: #b00020;
+  font-size: 14px;
+  margin: 0;
+}
+
+.modal_type_add-garment .modal__container {
+  width: 496px;
+}
+
+.modal_type_add-garment .modal__title {
+  font-size: 20px;
+}
+
+.modal_type_add-garment .modal__label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal_type_add-garment .modal__input {
+  border: none;
+  border-bottom: 1px solid #000;
+  border-radius: 0;
+  padding: 6px 0;
+  font-weight: 500;
+}
+
+.modal_type_add-garment .modal__submit {
+  align-self: flex-start;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: #000;
+}
+
+@media (max-width: 767px) {
+  .modal_type_add-garment .modal__container {
+    width: 100%;
+  }
+}

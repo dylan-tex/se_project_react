@@ -39,7 +39,10 @@ export function filterWeatherData(data) {
   const temperatureF = Math.round(data.main.temp);
   const isDay = data.dt > data.sys.sunrise && data.dt < data.sys.sunset;
   return {
-    temperature: { F: temperatureF },
+    temperature: {
+      F: temperatureF,
+      C: Math.round(((data.main.temp - 32) * 5) / 9),
+    },
     city: data.name,
     type: getWeatherCondition(temperatureF),
     condition: getSkyCondition(data.weather[0].main),

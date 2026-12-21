@@ -48,3 +48,64 @@
     height: 240px;
   }
 }
+
+.item-modal__container {
+  width: 498px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.item-modal__image {
+  height: auto;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.item-modal__container .modal__close {
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+
+.item-modal__caption {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 20px 32px 32px;
+}
+
+.item-modal__delete {
+  position: absolute;
+  top: 20px;
+  right: 32px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #ff4d00;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .item-modal__container {
+    max-width: 100%;
+  }
+  .item-modal__image {
+    max-height: 62vh;
+  }
+  .item-modal__caption {
+    padding: 16px;
+  }
+  .item-modal__delete {
+    top: 16px;
+    right: 16px;
+    font-size: 16px;
+  }
+}

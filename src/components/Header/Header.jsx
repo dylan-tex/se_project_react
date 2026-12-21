@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import ToggleSwitch from '../ToggleSwitch/ToggleSwitch.jsx';
 import avatar from '../../assets/images/avatar.png';
 import './Header.css';
 
@@ -15,18 +17,29 @@ export default function Header({ city, onAddClick }) {
     onAddClick();
   }
 
+  function handleNavigation() {
+    setIsMenuOpen(false);
+  }
+
   return (
     <header className="header">
       <div className="header__left">
-        <p className="header__logo">wtwr°</p>
+        <Link
+          className="header__logo"
+          to="/"
+          onClick={handleNavigation}
+          aria-label="WTWR home"
+        >
+          wtwr°
+        </Link>
         <p className="header__date">
           {currentDate}
           {city ? `, ${city}` : ''}
         </p>
       </div>
 
-      {/* Desktop: all controls visible in a row */}
       <div className="header__right">
+        <ToggleSwitch />
         <button
           className="header__add-button"
           type="button"
@@ -34,11 +47,12 @@ export default function Header({ city, onAddClick }) {
         >
           + Add clothes
         </button>
-        <p className="header__name">Terrence Tegegne</p>
-        <img className="header__avatar" src={avatar} alt="User avatar" />
+        <Link className="header__user" to="/profile">
+          <p className="header__name">Terrence Tegegne</p>
+          <img className="header__avatar" src={avatar} alt="User avatar" />
+        </Link>
       </div>
 
-      {/* Mobile: the same controls live in a menu behind this button */}
       <button
         className="header__menu-button"
         type="button"
@@ -50,6 +64,15 @@ export default function Header({ city, onAddClick }) {
       </button>
       {isMenuOpen && (
         <div className="header__menu">
+          <Link
+            className="header__user"
+            to="/profile"
+            onClick={handleNavigation}
+          >
+            <p className="header__name">Terrence Tegegne</p>
+            <img className="header__avatar" src={avatar} alt="User avatar" />
+          </Link>
+          <ToggleSwitch />
           <button
             className="header__add-button"
             type="button"
@@ -57,10 +80,6 @@ export default function Header({ city, onAddClick }) {
           >
             + Add clothes
           </button>
-          <div className="header__user">
-            <p className="header__name">Terrence Tegegne</p>
-            <img className="header__avatar" src={avatar} alt="User avatar" />
-          </div>
         </div>
       )}
     </header>

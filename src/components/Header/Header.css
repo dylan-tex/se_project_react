@@ -119,3 +119,21 @@
     height: 40px;
   }
 }
+
+.header__logo,
+.header__user {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__add-button:hover,
+.header__user:hover,
+.header__logo:hover {
+  opacity: 0.6;
+}

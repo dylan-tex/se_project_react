@@ -9,6 +9,7 @@ export default function ModalWithForm({
   onClose,
   onSubmit,
   children,
+  isDisabled,
 }) {
   // Close on Escape while the modal is open.
   useEffect(() => {
@@ -29,13 +30,18 @@ export default function ModalWithForm({
       }}
     >
       <div className="modal__container">
-        <button className="modal__close" type="button" onClick={onClose}>
+        <button
+          className="modal__close"
+          type="button"
+          onClick={onClose}
+          aria-label="Close form"
+        >
           ×
         </button>
         <h2 className="modal__title">{title}</h2>
-        <form className="modal__form" onSubmit={onSubmit} noValidate>
+        <form className="modal__form" onSubmit={onSubmit}>
           {children}
-          <button className="modal__submit" type="submit">
+          <button className="modal__submit" type="submit" disabled={isDisabled}>
             {buttonText}
           </button>
         </form>

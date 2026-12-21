@@ -1,39 +1,64 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import Header from '../Header/Header.jsx';
 import Main from '../Main/Main.jsx';
 import Footer from '../Footer/Footer.jsx';
-import ModalWithForm from '../ModalWithForm/ModalWithForm.jsx';
+import Profile from '../Profile/Profile.jsx';
+import AddItemModal from '../AddItemModal/AddItemModal.jsx';
 import ItemModal from '../ItemModal/ItemModal.jsx';
+import DeleteConfirmationModal from '../DeleteConfirmationModal/DeleteConfirmationModal.jsx';
+import CurrentTemperatureUnitContext from '../../contexts/CurrentTemperatureUnitContext.js';
 import { getWeather } from '../../utils/weatherApi.js';
-import defaultClothingItems from '../../utils/clothingItems.js';
+import { getItems, addItem, deleteItem } from '../../utils/api.js';
 import './App.css';
 
 function App() {
   const [weatherData, setWeatherData] = useState({
-    temperature: { F: null },
+    temperature: { F: null, C: null },
     city: '',
     type: 'warm',
     condition: 'sunny',
     isDay: true,
   });
-  const [clothingItems, setClothingItems] = useState(defaultClothingItems);
+  const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState('F');
+  const [clothingItems, setClothingItems] = useState([]);
   const [activeModal, setActiveModal] = useState('');
   const [selectedCard, setSelectedCard] = useState(null);
-
-  // Add-clothes form state
-  const [newName, setNewName] = useState('');
-  const [newLink, setNewLink] = useState('');
-  const [newWeather, setNewWeather] = useState('warm');
+  const [cardToDelete, setCardToDelete] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [modalError, setModalError] = useState('');
+  const [itemsError, setItemsError] = useState('');
 
   useEffect(() => {
     getWeather()
       .then(setWeatherData)
       .catch((error) => console.error(error));
+
+    getItems()
+      .then((items) => setClothingItems(items))
+      .catch((error) => {
+        console.error(error);
+        setItemsError(
+          'Unable to load clothing items. Make sure the mock server is running on port 3001.',
+        );
+      });
   }, []);
 
-  const handleCloseModal = useCallback(() => setActiveModal(''), []);
+  const handleCloseModal = useCallback(() => {
+    if (isSaving || isDeleting) return;
+    setActiveModal('');
+    setModalError('');
+    setSelectedCard(null);
+    setCardToDelete(null);
+  }, [isSaving, isDeleting]);
+
+  function handleToggleSwitchChange() {
+    setCurrentTemperatureUnit((unit) => (unit === 'F' ? 'C' : 'F'));
+  }
 
   function handleOpenAddModal() {
+    setModalError('');
     setActiveModal('add-garment');
   }
 
@@ -42,83 +67,114 @@ function App() {
     setActiveModal('preview');
   }
 
-  function handleAddItemSubmit(event) {
-    event.preventDefault();
-    const newItem = {
-      _id: Date.now(),
-      name: newName,
-      link: newLink,
-      weather: newWeather,
-    };
-    setClothingItems([newItem, ...clothingItems]);
-    setNewName('');
-    setNewLink('');
-    setNewWeather('warm');
-    handleCloseModal();
+  function openConfirmationModal(card) {
+    setCardToDelete(card);
+    setModalError('');
+    setActiveModal('delete');
+  }
+
+  function handleCancelDelete() {
+    if (isDeleting) return;
+    setActiveModal('preview');
+    setCardToDelete(null);
+    setModalError('');
+  }
+
+  function handleAddItemSubmit(values, resetForm) {
+    setIsSaving(true);
+    setModalError('');
+
+    addItem(values)
+      .then((item) => {
+        setClothingItems((items) => [item, ...items]);
+        setItemsError('');
+        resetForm();
+        setActiveModal('');
+      })
+      .catch((error) => {
+        console.error(error);
+        setModalError('Could not add the garment. Please try again.');
+      })
+      .finally(() => setIsSaving(false));
+  }
+
+  function handleCardDelete() {
+    if (!cardToDelete || isDeleting) return;
+    setIsDeleting(true);
+    setModalError('');
+
+    deleteItem(cardToDelete._id)
+      .then(() => {
+        setClothingItems((items) =>
+          items.filter((item) => item._id !== cardToDelete._id),
+        );
+        setActiveModal('');
+        setSelectedCard(null);
+        setCardToDelete(null);
+      })
+      .catch((error) => {
+        console.error(error);
+        setModalError('Could not delete the garment. Please try again.');
+      })
+      .finally(() => setIsDeleting(false));
   }
 
   return (
     <div className="page">
-      <Header city={weatherData.city} onAddClick={handleOpenAddModal} />
-      <Main
-        weatherData={weatherData}
-        clothingItems={clothingItems}
-        onCardClick={handleCardClick}
-      />
-      <Footer />
-
-      <ModalWithForm
-        title="New garment"
-        name="add-garment"
-        buttonText="Add garment"
-        isOpen={activeModal === 'add-garment'}
-        onClose={handleCloseModal}
-        onSubmit={handleAddItemSubmit}
+      <CurrentTemperatureUnitContext.Provider
+        value={{ currentTemperatureUnit, handleToggleSwitchChange }}
       >
-        <label className="modal__label">
-          Name
-          <input
-            className="modal__input"
-            type="text"
-            placeholder="Name"
-            value={newName}
-            onChange={(event) => setNewName(event.target.value)}
-            required
+        <Header city={weatherData.city} onAddClick={handleOpenAddModal} />
+        {itemsError && (
+          <p className="page__error" role="alert">
+            {itemsError}
+          </p>
+        )}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Main
+                weatherData={weatherData}
+                clothingItems={clothingItems}
+                onCardClick={handleCardClick}
+              />
+            }
           />
-        </label>
-        <label className="modal__label">
-          Image link
-          <input
-            className="modal__input"
-            type="url"
-            placeholder="Paste a link to the picture"
-            value={newLink}
-            onChange={(event) => setNewLink(event.target.value)}
-            required
+          <Route
+            path="/profile"
+            element={
+              <Profile
+                clothingItems={clothingItems}
+                onCardClick={handleCardClick}
+                onAddClick={handleOpenAddModal}
+              />
+            }
           />
-        </label>
-        <fieldset className="modal__label">
-          <legend>Weather type</legend>
-          {['hot', 'warm', 'cold'].map((type) => (
-            <label key={type}>
-              <input
-                type="radio"
-                name="weather"
-                value={type}
-                checked={newWeather === type}
-                onChange={() => setNewWeather(type)}
-              />{' '}
-              {type}
-            </label>
-          ))}
-        </fieldset>
-      </ModalWithForm>
+        </Routes>
+        <Footer />
 
-      <ItemModal
-        isOpen={activeModal === 'preview'}
-        card={selectedCard}
-        onClose={handleCloseModal}
-      />
+        <AddItemModal
+          isOpen={activeModal === 'add-garment'}
+          onAddItem={handleAddItemSubmit}
+          onCloseModal={handleCloseModal}
+          isSaving={isSaving}
+          error={modalError}
+        />
+        <ItemModal
+          isOpen={activeModal === 'preview'}
+          card={selectedCard}
+          onClose={handleCloseModal}
+          onDelete={openConfirmationModal}
+        />
+        <DeleteConfirmationModal
+          isOpen={activeModal === 'delete'}
+          onClose={handleCancelDelete}
+          onConfirm={handleCardDelete}
+          isDeleting={isDeleting}
+          error={modalError}
+        />
+      </CurrentTemperatureUnitContext.Provider>
     </div>
   );
 }
