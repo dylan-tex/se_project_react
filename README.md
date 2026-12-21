@@ -72,9 +72,7 @@ Open the profile page at http://localhost:3000/profile and click the logo to ret
 
 ## Sprint 11 project pitch video
 
-_Sprint 11 pitch video link to be added after recording._
-
-<!-- Add the shareable Google Drive link to the video here before submission. -->
+[Watch the Sprint 11 project pitch video on Google Drive](https://drive.google.com/file/d/1LRANseHEO2IVnyzI6AJole14UOA9Gsu0/view?usp=sharing)
 
 ## Sprint 11 screenshots
 
