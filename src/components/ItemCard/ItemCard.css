@@ -11,6 +11,10 @@
   overflow: hidden;
 }
 
+.item-card:hover {
+  opacity: 0.8;
+}
+
 .item-card__label {
   position: absolute;
   top: 16px;

@@ -133,6 +133,7 @@
 }
 
 .header__add-button:hover,
+.header__menu-button:hover,
 .header__user:hover,
 .header__logo:hover {
   opacity: 0.6;

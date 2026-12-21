@@ -19,10 +19,10 @@ export default function Main({ weatherData, clothingItems, onCardClick }) {
   return (
     <main className="main">
       <WeatherCard weatherData={weatherData} />
-      <p className="main__title">
+      <h1 className="main__title">
         Today is {temperature === null ? '--' : temperature}°
         {currentTemperatureUnit} / You may want to wear:
-      </p>
+      </h1>
       <ul className="main__cards">
         {visibleItems.map((card) => (
           <li key={card._id}>

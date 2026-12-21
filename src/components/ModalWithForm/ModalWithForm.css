@@ -37,6 +37,10 @@
   cursor: pointer;
 }
 
+.modal__close:hover {
+  opacity: 0.6;
+}
+
 .modal__form {
   display: flex;
   flex-direction: column;
@@ -82,6 +86,10 @@
   }
 }
 
+.modal__submit:hover {
+  opacity: 0.6;
+}
+
 .modal__submit:disabled {
   opacity: 0.4;
   cursor: default;
@@ -112,6 +120,10 @@
   border-radius: 0;
   padding: 6px 0;
   font-weight: 500;
+}
+
+.modal_type_add-garment .modal__input:hover {
+  border-color: #7e7e7e;
 }
 
 .modal_type_add-garment .modal__submit {

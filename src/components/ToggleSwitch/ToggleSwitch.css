@@ -10,6 +10,10 @@
   cursor: pointer;
 }
 
+.toggle-switch:hover {
+  border-color: #000;
+}
+
 .toggle-switch__checkbox {
   position: absolute;
   inset: 0;

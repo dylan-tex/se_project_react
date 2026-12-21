@@ -93,6 +93,10 @@
   cursor: pointer;
 }
 
+.item-modal__delete:hover {
+  opacity: 0.6;
+}
+
 @media (max-width: 767px) {
   .item-modal__container {
     max-width: 100%;
