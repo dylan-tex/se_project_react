@@ -4,7 +4,7 @@
 
 WTWR is a small weather-based clothing picker. It asks a weather API for the current conditions, then recommends clothing from a list based on the temperature.
 
-![Sprint 11 home page displaying Celsius](screenshots/sprint-11-home-celsius.jpg)
+![Sprint 11 home page displaying Celsius](screenshots/sprint-11-home-full.jpg)
 
 _Home page: current weather, Celsius temperature, and weather-appropriate clothing._
 
@@ -78,13 +78,13 @@ Open the profile page at http://localhost:3000/profile and click the logo to ret
 
 ### Profile page
 
-![Profile with all clothing items](screenshots/sprint-11-profile.jpg)
+![Profile with all clothing items](screenshots/sprint-11-profile-full.jpg)
 
 _Profile page: all garments and the add-new option._
 
 ### Add garment form
 
-![Add garment modal](screenshots/sprint-11-add-garment.jpg)
+![Add garment modal](screenshots/sprint-11-add-garment-full.jpg)
 
 _Add garment form: controlled inputs for name, image URL, and weather type._
 
